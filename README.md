@@ -42,18 +42,33 @@ To disable a rule in a file, write the reason in the same comment:
 
 `src/store` contains the state of the app. The store is the one test seam.
 
-| Path            | Contents                                                |
-| --------------- | ------------------------------------------------------- |
-| `store.ts`      | The function that makes the store.                      |
-| `operations`    | One file for each operation that changes the state.     |
-| `selectors`     | The functions that read the state.                      |
-| `reducers`      | One file for each reducer of the projects.              |
-| `storage.ts`    | All the code that reads and writes the browser storage. |
-| `project.ts`    | The schema of a project and the permitted values.       |
-| `constraint.ts` | The schema of a constraint and the permitted values.    |
+| Path                  | Contents                                                       |
+| --------------------- | -------------------------------------------------------------- |
+| `store.ts`            | The function that makes the store.                             |
+| `operations`          | One file for each operation that changes the state.            |
+| `selectors`           | The functions that read the state.                             |
+| `reducers`            | One file for each reducer of the projects.                     |
+| `calculation`         | The formulas for the sizes and the format of a length.         |
+| `storage.ts`          | All the code that reads and writes the browser storage.        |
+| `project.ts`          | The schema of a project and the permitted values.              |
+| `constraint.ts`       | The schema of a constraint and the permitted values.           |
+| `constraint-draft.ts` | The input of the constraint dialog and the check of the input. |
 
 A component changes the state only with an operation.
 A component reads the state only with a selector.
+
+A constraint draft is the input of the constraint dialog before a Save.
+It holds each length as the text that the user typed.
+The add operation takes a constraint draft and refuses one that is not permitted.
+
+The selectors supply each length as formatted text:
+
+| Selector                | Result                                                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `selectConstraintLines` | One line of the constraints table for each constraint.                                         |
+| `selectDraftSizes`      | The inner size and the outer size of a constraint draft, or the fields that are not permitted. |
+
+Only the code in `calculation` calculates or rounds a length.
 A test makes a store with the in-memory storage object from `src/test-support`.
 
 ## Package versions
