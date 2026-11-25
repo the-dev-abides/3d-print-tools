@@ -1,0 +1,9 @@
+# This file holds each package version that is not the latest stable version.
+# A comment adjacent to each version gives the reason.
+catalog:
+  # The latest stable version of TypeScript is 7.0.2.
+  # TypeScript 7 does not have the JavaScript API that typescript-eslint uses.
+  # typescript-eslint 8.74.0 accepts only TypeScript versions below 6.1.0.
+  # Thus this repo uses the latest 6.0 version.
+  # Change to TypeScript 7 when typescript-eslint supports it.
+  typescript: ^6.0.3
