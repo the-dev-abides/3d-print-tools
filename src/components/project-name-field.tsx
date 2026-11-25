@@ -1,24 +1,28 @@
-import { useCallback } from "react";
+import { useCallback, useId } from "react";
 
 import type { ChangeEvent, JSX } from "react";
-import { NameRefusedMessage } from "@/components/name-refused-message";
+import { FieldError } from "@/components/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-interface NewProjectNameFieldProps {
+interface ProjectNameFieldProps {
+  // The field shows an error if this is true.
   readonly isRefused: boolean;
   readonly name: string;
   readonly onNameChange: (name: string) => void;
 }
 
-const nameFieldId = "new-project-name";
-
-// The name field of the form for a new project, with its error message.
-export const NewProjectNameField = ({
+/*
+ * The field for the name of a project, with its error.
+ * The dialog for a new project and the dialog for a rename use this field.
+ */
+export const ProjectNameField = ({
   isRefused,
   name,
   onNameChange,
-}: NewProjectNameFieldProps): JSX.Element => {
+}: ProjectNameFieldProps): JSX.Element => {
+  const id = useId();
+
   const handleChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
       onNameChange(event.target.value);
@@ -28,15 +32,15 @@ export const NewProjectNameField = ({
 
   return (
     <>
-      <Label htmlFor={nameFieldId}>Name</Label>
+      <Label htmlFor={id}>Name</Label>
       <Input
         aria-invalid={isRefused}
         autoComplete="off"
-        id={nameFieldId}
+        id={id}
         onChange={handleChange}
         value={name}
       />
-      <NameRefusedMessage shown={isRefused} />
+      <FieldError message="Type a name for the project." shown={isRefused} />
     </>
   );
 };
