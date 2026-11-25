@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+import { constraintAdded } from "@/store/reducers/constraint-added";
 import { projectCreated } from "@/store/reducers/project-created";
 
 import type { Project } from "@/store/project";
@@ -16,6 +17,7 @@ export const projectsSlice = createSlice({
   initialState: noProjects,
   name: "projects",
   reducers: {
+    constraintAdded,
     projectCreated,
   },
 });
