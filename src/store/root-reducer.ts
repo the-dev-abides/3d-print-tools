@@ -1,9 +1,9 @@
 import { combineReducers } from "@reduxjs/toolkit";
 
-import { projectsSlice } from "@/store/projects-slice";
+import { projectHistoryReducer } from "@/store/project-history";
 
 export const rootReducer = combineReducers({
-  projects: projectsSlice.reducer,
+  projects: projectHistoryReducer,
 });
 
 /*
