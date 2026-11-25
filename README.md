@@ -72,6 +72,23 @@ The operations for a constraint:
 | `editConstraint`   | Replaces the data of a constraint. The position stays.        |
 | `deleteConstraint` | Removes a constraint.                                         |
 
+The operations for a project:
+
+| Operation          | Result                                                                   |
+| ------------------ | ------------------------------------------------------------------------ |
+| `createProject`    | Adds a project with the default settings after the other projects.       |
+| `renameProject`    | Gives a project a new name. A name that is empty is refused.             |
+| `duplicateProject` | Adds a copy of a project directly after the original project.            |
+| `deleteProject`    | Removes a project and all its constraints. An undo restores the project. |
+
+A duplicate has a new identifier and "(copy)" added to the name.
+Each constraint of a duplicate has a new identifier.
+`operations/duplicate-project.ts` copies all other fields of the project and of each constraint.
+A new field needs no code there.
+
+`ProjectActions` in `src/components` has the buttons for the project operations.
+The project screen goes to the start address when the open project is deleted.
+
 The edit dialog starts with the draft from `selectConstraintDraft`.
 `draftFromConstraint` is the one function that makes this draft.
 Add each new field of the draft there.
