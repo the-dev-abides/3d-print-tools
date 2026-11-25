@@ -1,6 +1,7 @@
 import { Navigate } from "react-router";
 
 import type { JSX } from "react";
+import { ImportProjectControl } from "@/components/import-project-control";
 import { NewProjectButton } from "@/components/new-project-button";
 import { enclosureAddress } from "@/lib/page-addresses";
 import { useAppSelector } from "@/store/hooks";
@@ -26,6 +27,7 @@ export const StartScreen = (): JSX.Element => {
         start.
       </p>
       <NewProjectButton />
+      <ImportProjectControl />
     </section>
   );
 };

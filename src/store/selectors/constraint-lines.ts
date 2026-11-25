@@ -14,9 +14,13 @@ import type { Project } from "@/store/project";
  * One line of the constraints table.
  * Each length is formatted text. The shown number and the copied number are
  * this text.
+ * The wall thickness and the clearance are the effective values. Each one has
+ * a flag that is true if the value is an override.
  */
 interface ConstraintLine {
   readonly clearance: string;
+  readonly hasClearanceOverride: boolean;
+  readonly hasWallThicknessOverride: boolean;
   readonly id: string;
   readonly innerSize: string;
   readonly label: string;
@@ -36,6 +40,9 @@ const toConstraintLine = (
 
   return {
     clearance: formatTypedLength(sizes.clearance),
+    hasClearanceOverride: typeof constraint.clearanceOverride === "number",
+    hasWallThicknessOverride:
+      typeof constraint.wallThicknessOverride === "number",
     id: constraint.id,
     innerSize: formatLength(sizes.innerSize, project.decimalPlaces),
     label: constraint.label,

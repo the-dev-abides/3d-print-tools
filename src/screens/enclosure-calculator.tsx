@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import { AddConstraintButton } from "@/components/add-constraint-button";
 import { ConstraintsTable } from "@/components/constraints-table";
+import { ProjectSettingsFields } from "@/components/project-settings-fields";
 
 interface EnclosureCalculatorProps {
   readonly projectId: string;
@@ -15,6 +16,7 @@ export const EnclosureCalculator = ({
       <h3 className="text-lg font-medium">Enclosure calculator</h3>
       <AddConstraintButton projectId={projectId} />
     </div>
+    <ProjectSettingsFields key={projectId} projectId={projectId} />
     <ConstraintsTable projectId={projectId} />
   </section>
 );

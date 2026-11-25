@@ -55,6 +55,8 @@ To disable a rule in a file, write the reason in the same comment:
 | `constraint.ts`            | The schema of a constraint and the permitted values.           |
 | `constraint-draft.ts`      | The input of the constraint dialog and the check of the input. |
 | `draft-from-constraint.ts` | The function that makes a constraint draft from a constraint.  |
+| `project-file.ts`          | The format of a project file and the check of its text.        |
+| `json-text.ts`             | The change of JSON text into a value.                          |
 
 A component changes the state only with an operation.
 A component reads the state only with a selector.
@@ -63,6 +65,12 @@ A constraint draft is the input of the constraint dialog before a Save.
 It holds each length as the text that the user typed.
 The add operation takes a constraint draft and refuses one that is not permitted.
 The edit operation takes the same draft and applies the same check.
+An override field of a constraint draft with no text or with empty text gives a constraint with no override.
+The constraint then has no override property. It does not have a copy of the default.
+
+The operation `changeProjectSetting` changes one project setting to the text that the user typed.
+It refuses a value that is not permitted, and then the store does not change.
+The store also does not change if the setting already has the value.
 
 The operations for a constraint:
 
@@ -98,10 +106,24 @@ The selectors supply each length as formatted text:
 | Selector                | Result                                                                                         |
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | `selectConstraintLines` | One line of the constraints table for each constraint.                                         |
+| `selectProjectSettings` | The default wall thickness, the default clearance, and the decimal places of a project.        |
 | `selectDraftSizes`      | The inner size and the outer size of a constraint draft, or the fields that are not permitted. |
 | `selectConstraintDraft` | The constraint draft with the current values of one constraint.                                |
 
+A line of the constraints table has the effective wall thickness and the effective clearance.
+The flags `hasWallThicknessOverride` and `hasClearanceOverride` are true if the value is an override.
+
 Only the code in `calculation` calculates or rounds a length.
+
+A project file is the JSON text of one exported project.
+It has a schema version number, the project settings, and the constraints with their overrides.
+It has no identifiers.
+The selector `selectProjectFile` gives the file name and the text of the project file of a project.
+The operation `importProject` takes the text of a project file.
+It always adds a new project with new identifiers and with "(imported)" after the name.
+It refuses text that is not a valid project file, and its result gives the cause.
+The components do the file download and the file read.
+Only the code in `project-file.ts` knows the format of a project file.
 
 `selectors/copy-text.ts` gives the text that a copy button copies.
 The text is the shown number without a unit.

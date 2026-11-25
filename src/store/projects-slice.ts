@@ -7,6 +7,7 @@ import { projectCreated } from "@/store/reducers/project-created";
 import { projectDeleted } from "@/store/reducers/project-deleted";
 import { projectDuplicated } from "@/store/reducers/project-duplicated";
 import { projectRenamed } from "@/store/reducers/project-renamed";
+import { projectSettingChanged } from "@/store/reducers/project-setting-changed";
 
 import type { Project } from "@/store/project";
 
@@ -29,5 +30,6 @@ export const projectsSlice = createSlice({
     projectDeleted,
     projectDuplicated,
     projectRenamed,
+    projectSettingChanged,
   },
 });

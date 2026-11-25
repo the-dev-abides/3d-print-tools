@@ -11,12 +11,15 @@ interface DraftTextFieldProps {
   readonly draft: ConstraintDraft;
   readonly errorMessage: string;
   // The field of the constraint draft that holds the typed text.
-  readonly field: "label" | "partSize";
+  readonly field:
+    "clearanceOverride" | "label" | "partSize" | "wallThicknessOverride";
   readonly inputMode?: ComponentProps<"input">["inputMode"];
   readonly inputRef?: Ref<HTMLInputElement>;
   readonly isRefused: boolean;
   readonly label: string;
   readonly onDraftChange: (draft: ConstraintDraft) => void;
+  // The grey text that an empty field shows.
+  readonly placeholder?: string;
 }
 
 /*
@@ -32,6 +35,7 @@ export const DraftTextField = ({
   isRefused,
   label,
   onDraftChange,
+  placeholder = "",
 }: DraftTextFieldProps): JSX.Element => {
   const id = useId();
 
@@ -51,8 +55,9 @@ export const DraftTextField = ({
         id={id}
         inputMode={inputMode}
         onChange={handleChange}
+        placeholder={placeholder}
         ref={inputRef}
-        value={draft[field]}
+        value={draft[field] ?? ""}
       />
       <FieldError message={errorMessage} shown={isRefused} />
     </div>
