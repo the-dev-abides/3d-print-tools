@@ -50,6 +50,7 @@ To disable a rule in a file, write the reason in the same comment:
 | `reducers`                 | One file for each reducer of the projects.                     |
 | `calculation`              | The formulas for the sizes and the format of a length.         |
 | `storage.ts`               | All the code that reads and writes the browser storage.        |
+| `project-history.ts`       | The undo history of the projects.                              |
 | `project.ts`               | The schema of a project and the permitted values.              |
 | `constraint.ts`            | The schema of a constraint and the permitted values.           |
 | `constraint-draft.ts`      | The input of the constraint dialog and the check of the input. |
@@ -94,8 +95,44 @@ A line of the constraints table has the effective wall thickness and the effecti
 The flags `hasWallThicknessOverride` and `hasClearanceOverride` are true if the value is an override.
 
 Only the code in `calculation` calculates or rounds a length.
+
+`selectors/copy-text.ts` gives the text that a copy button copies.
+The text is the shown number without a unit.
+Each copy button gets its text from this module.
+
+One undo history applies to all projects. `redux-undo` supplies it.
+Each operation that changes the projects is one undo step.
+A new operation needs no code for the history.
+An operation that the store refuses is not an undo step.
+The history is not saved. It is empty after a reload.
+
+| Operation or selector | Result                                         |
+| --------------------- | ---------------------------------------------- |
+| `undo`                | Reverses the last change to the projects.      |
+| `redo`                | Applies again the last change that was undone. |
+| `selectCanUndo`       | Tells if an undo is possible.                  |
+| `selectCanRedo`       | Tells if a redo is possible.                   |
+
 A test makes a store with the in-memory storage object from `src/test-support`.
 `createStoreWithConstraints` in `src/test-support` makes a store with one project and its constraints.
+
+## Line selection
+
+The user selects one line of the constraints table with a click on the line.
+`src/components/use-line-selection.ts` holds the selection as view state.
+The selection is not in the store and it is not saved.
+
+The button with the label of the constraint covers the full line.
+Thus the selection also operates with the keyboard.
+`src/components/constraints-table-line.tsx` puts each other button, link, and input of the line above that button.
+A click on one of those controls does not change the selection.
+
+## Messages
+
+`showMessage` in `src/lib/show-message.ts` shows a short message for some seconds.
+A message can have one button, for example an Undo button.
+`src/components/message-area.tsx` is the area that shows the messages.
+`copyText` in `src/lib/copy-text.ts` copies a text and then shows a confirmation.
 
 ## Package versions
 
