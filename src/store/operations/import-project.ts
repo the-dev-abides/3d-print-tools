@@ -1,3 +1,4 @@
+import { copyProject } from "@/store/project-copy";
 import { readProjectFile } from "@/store/project-file";
 import { projectsSlice } from "@/store/projects-slice";
 
@@ -26,19 +27,12 @@ export const importProject =
       return { imported: false, problem: file.problem };
     }
 
-    const projectId = crypto.randomUUID();
-
-    dispatch(
-      projectsSlice.actions.projectCreated({
-        ...file.project,
-        constraints: file.project.constraints.map((constraint) => ({
-          ...constraint,
-          id: crypto.randomUUID(),
-        })),
-        id: projectId,
-        name: `${file.project.name} (imported)`,
-      }),
+    const project = copyProject(
+      file.project,
+      `${file.project.name} (imported)`,
     );
 
-    return { imported: true, projectId };
+    dispatch(projectsSlice.actions.projectCreated(project));
+
+    return { imported: true, projectId: project.id };
   };

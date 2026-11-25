@@ -42,22 +42,23 @@ To disable a rule in a file, write the reason in the same comment:
 
 `src/store` contains the state of the app. The store is the one test seam.
 
-| Path                       | Contents                                                       |
-| -------------------------- | -------------------------------------------------------------- |
-| `store.ts`                 | The function that makes the store.                             |
-| `operations`               | One file for each operation that changes the state.            |
-| `selectors`                | The functions that read the state.                             |
-| `reducers`                 | One file for each reducer of the projects.                     |
-| `calculation`              | The formulas for the sizes and the format of a length.         |
-| `storage.ts`               | All the code that reads and writes the browser storage.        |
-| `project-history.ts`       | The undo history of the projects.                              |
-| `project.ts`               | The schema of a project and the permitted values.              |
-| `constraint.ts`            | The schema of a constraint and the permitted values.           |
-| `constraint-draft.ts`      | The input of the constraint dialog and the check of the input. |
-| `draft-from-constraint.ts` | The function that makes a constraint draft from a constraint.  |
-| `project-file.ts`          | The format of a project file and the check of its text.        |
-| `json-text.ts`             | The change of JSON text into a value.                          |
-| `typed-number.ts`          | The change of typed text into a number.                        |
+| Path                       | Contents                                                          |
+| -------------------------- | ----------------------------------------------------------------- |
+| `store.ts`                 | The function that makes the store.                                |
+| `operations`               | One file for each operation that changes the state.               |
+| `selectors`                | The functions that read the state.                                |
+| `reducers`                 | One file for each reducer of the projects.                        |
+| `calculation`              | The formulas for the sizes and the format of a length.            |
+| `storage.ts`               | All the code that reads and writes the browser storage.           |
+| `project-history.ts`       | The undo history of the projects.                                 |
+| `project.ts`               | The schema of a project and the permitted values.                 |
+| `constraint.ts`            | The schema of a constraint and the permitted values.              |
+| `constraint-draft.ts`      | The input of the constraint dialog and the check of the input.    |
+| `draft-from-constraint.ts` | The function that makes a constraint draft from a constraint.     |
+| `project-copy.ts`          | The function that makes a new project from the data of a project. |
+| `project-file.ts`          | The format of a project file and the check of its text.           |
+| `json-text.ts`             | The change of JSON text into a value.                             |
+| `typed-number.ts`          | The change of typed text into a number.                           |
 
 A component changes the state only with an operation.
 A component reads the state only with a selector.
@@ -98,7 +99,8 @@ The operations for a project:
 
 A duplicate has a new identifier and "(copy)" added to the name.
 Each constraint of a duplicate has a new identifier.
-`operations/duplicate-project.ts` copies all other fields of the project and of each constraint.
+`copyProject` in `project-copy.ts` makes the new project for a duplicate and for an import.
+It gives the new identifiers and copies all other fields of the project and of each constraint.
 A new field needs no code there.
 
 The Undo button in the message after a project delete uses `restoreDeletedProject`.
