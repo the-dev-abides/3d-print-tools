@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 
-import type { RefObject } from "react";
+import type { RefObject, SubmitEvent } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { selectDraftSizes } from "@/store/selectors/draft-sizes";
 
@@ -23,9 +23,16 @@ interface ConstraintFormState {
   readonly draft: ConstraintDraft;
   readonly handleDraftChange: (draft: ConstraintDraft) => void;
   readonly handleSaveAndAddAnother: () => void;
+  /*
+   * Saves the draft. Then it closes the dialog if the store accepted the
+   * draft.
+   * The form has this submit handler and no form action. After a form
+   * action, React resets each field of the form. Then the wall count switch
+   * does not show the wall count of the draft.
+   */
+  readonly handleSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
   readonly labelRef: RefObject<HTMLInputElement | null>;
   readonly refusedFields: readonly ConstraintDraftField[];
-  readonly save: () => void;
   readonly sizes: DraftSizes;
 }
 
@@ -68,11 +75,16 @@ export const useConstraintForm = ({
     return isSaved;
   }, [draft, onSave]);
 
-  const save = useCallback(() => {
-    if (saveDraft()) {
-      onClose();
-    }
-  }, [onClose, saveDraft]);
+  const handleSubmit = useCallback(
+    (event: SubmitEvent<HTMLFormElement>) => {
+      event.preventDefault();
+
+      if (saveDraft()) {
+        onClose();
+      }
+    },
+    [onClose, saveDraft],
+  );
 
   const handleSaveAndAddAnother = useCallback(() => {
     if (saveDraft()) {
@@ -86,9 +98,9 @@ export const useConstraintForm = ({
     draft,
     handleDraftChange: setDraft,
     handleSaveAndAddAnother,
+    handleSubmit,
     labelRef,
     refusedFields: shownRefusedFields(isSaveRefused, sizes),
-    save,
     sizes,
   };
 };
