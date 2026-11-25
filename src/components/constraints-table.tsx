@@ -3,6 +3,7 @@ import { ConstraintsTableHeader } from "@/components/constraints-table-header";
 import { ConstraintsTableLine } from "@/components/constraints-table-line";
 import { Table } from "@/components/ui/table";
 import { TableBody } from "@/components/ui/table-body";
+import { useLineSelection } from "@/components/use-line-selection";
 import { useAppSelector } from "@/store/hooks";
 import { selectConstraintLines } from "@/store/selectors/constraint-lines";
 
@@ -15,7 +16,7 @@ const noLines = 0;
 /*
  * The read-only table of the constraints of one project.
  * It has one line for each constraint, in the sequence in which the user
- * added the constraints.
+ * added the constraints. The user can select one line.
  */
 export const ConstraintsTable = ({
   projectId,
@@ -23,6 +24,7 @@ export const ConstraintsTable = ({
   const lines = useAppSelector((state) =>
     selectConstraintLines(state, projectId),
   );
+  const { selectedLineId, toggleLine } = useLineSelection();
 
   if (lines.length === noLines) {
     return (
@@ -35,7 +37,12 @@ export const ConstraintsTable = ({
       <ConstraintsTableHeader />
       <TableBody>
         {lines.map((line) => (
-          <ConstraintsTableLine key={line.id} line={line} />
+          <ConstraintsTableLine
+            isSelected={line.id === selectedLineId}
+            key={line.id}
+            line={line}
+            onToggle={toggleLine}
+          />
         ))}
       </TableBody>
     </Table>

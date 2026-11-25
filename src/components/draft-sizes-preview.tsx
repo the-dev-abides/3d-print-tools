@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { SizeResult } from "@/components/size-result";
+import { copyTextOfDraftSizes } from "@/store/selectors/copy-text";
 
 import type { DraftSizes } from "@/store/selectors/draft-sizes";
 
@@ -33,8 +34,18 @@ export const DraftSizesPreview = ({
 
   return (
     <div className="grid grid-cols-2 gap-4 rounded-lg bg-muted/50 p-3">
-      <SizeResult name="Inner size" size={innerSize} />
-      <SizeResult name="Outer size" size={outerSize} />
+      <SizeResult
+        copyLabel="Copy the inner size"
+        copyText={copyTextOfDraftSizes(sizes, "innerSize")}
+        name="Inner size"
+        size={innerSize}
+      />
+      <SizeResult
+        copyLabel="Copy the outer size"
+        copyText={copyTextOfDraftSizes(sizes, "outerSize")}
+        name="Outer size"
+        size={outerSize}
+      />
     </div>
   );
 };
