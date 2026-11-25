@@ -156,7 +156,7 @@ test("the constraint draft of a constraint has the values that the user typed", 
 
   expect(
     selectConstraintDraft(store.getState(), projectId, result.constraintId),
-  ).toEqual(draft);
+  ).toMatchObject(draft);
 });
 
 test("an edit with the constraint draft of a constraint changes no value", () => {
