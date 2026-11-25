@@ -84,8 +84,30 @@ The selectors supply each length as formatted text:
 | `selectConstraintDraft` | The constraint draft with the current values of one constraint.                                |
 
 Only the code in `calculation` calculates or rounds a length.
+
+`selectors/copy-text.ts` gives the text that a copy button copies.
+The text is the shown number without a unit.
+Each copy button gets its text from this module.
 A test makes a store with the in-memory storage object from `src/test-support`.
 `createStoreWithConstraints` in `src/test-support` makes a store with one project and its constraints.
+
+## Line selection
+
+The user selects one line of the constraints table with a click on the line.
+`src/components/use-line-selection.ts` holds the selection as view state.
+The selection is not in the store and it is not saved.
+
+The button with the label of the constraint covers the full line.
+Thus the selection also operates with the keyboard.
+`src/components/constraints-table-line.tsx` puts each other button, link, and input of the line above that button.
+A click on one of those controls does not change the selection.
+
+## Messages
+
+`showMessage` in `src/lib/show-message.ts` shows a short message for some seconds.
+A message can have one button, for example an Undo button.
+`src/components/message-area.tsx` is the area that shows the messages.
+`copyText` in `src/lib/copy-text.ts` copies a text and then shows a confirmation.
 
 ## Package versions
 
