@@ -53,6 +53,8 @@ To disable a rule in a file, write the reason in the same comment:
 | `project.ts`          | The schema of a project and the permitted values.              |
 | `constraint.ts`       | The schema of a constraint and the permitted values.           |
 | `constraint-draft.ts` | The input of the constraint dialog and the check of the input. |
+| `project-file.ts`     | The format of a project file and the check of its text.        |
+| `json-text.ts`        | The change of JSON text into a value.                          |
 
 A component changes the state only with an operation.
 A component reads the state only with a selector.
@@ -69,6 +71,17 @@ The selectors supply each length as formatted text:
 | `selectDraftSizes`      | The inner size and the outer size of a constraint draft, or the fields that are not permitted. |
 
 Only the code in `calculation` calculates or rounds a length.
+
+A project file is the JSON text of one exported project.
+It has a schema version number, the project settings, and the constraints with their overrides.
+It has no identifiers.
+The selector `selectProjectFile` gives the file name and the text of the project file of a project.
+The operation `importProject` takes the text of a project file.
+It always adds a new project with new identifiers and with "(imported)" after the name.
+It refuses text that is not a valid project file, and its result gives the cause.
+The components do the file download and the file read.
+Only the code in `project-file.ts` knows the format of a project file.
+
 A test makes a store with the in-memory storage object from `src/test-support`.
 
 ## Package versions

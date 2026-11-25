@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 
 import type { JSX } from "react";
+import { ExportProjectButton } from "@/components/export-project-button";
 import { EnclosureCalculator } from "@/screens/enclosure-calculator";
 import { NotFoundScreen } from "@/screens/not-found-screen";
 import { useAppSelector } from "@/store/hooks";
@@ -18,6 +19,7 @@ export const ProjectScreen = (): JSX.Element => {
   return (
     <div className="flex flex-col gap-6">
       <h2 className="text-2xl font-semibold">{project.name}</h2>
+      <ExportProjectButton projectId={project.id} />
       <EnclosureCalculator projectId={project.id} />
     </div>
   );
