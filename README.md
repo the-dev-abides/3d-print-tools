@@ -38,6 +38,24 @@ To disable a rule in a file, write the reason in the same comment:
 // eslint-disable-next-line no-console -- The reason goes here.
 ```
 
+## Store
+
+`src/store` contains the state of the app. The store is the one test seam.
+
+| Path            | Contents                                                |
+| --------------- | ------------------------------------------------------- |
+| `store.ts`      | The function that makes the store.                      |
+| `operations`    | One file for each operation that changes the state.     |
+| `selectors`     | The functions that read the state.                      |
+| `reducers`      | One file for each reducer of the projects.              |
+| `storage.ts`    | All the code that reads and writes the browser storage. |
+| `project.ts`    | The schema of a project and the permitted values.       |
+| `constraint.ts` | The schema of a constraint and the permitted values.    |
+
+A component changes the state only with an operation.
+A component reads the state only with a selector.
+A test makes a store with the in-memory storage object from `src/test-support`.
+
 ## Package versions
 
 Each package is at its latest stable version.

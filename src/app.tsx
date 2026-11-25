@@ -1,7 +1,19 @@
-import type { JSX } from "react";
+import { Provider } from "react-redux";
+import { RouterProvider } from "react-router/dom";
 
-export const App = (): JSX.Element => (
-  <main className="p-6">
-    <h1 className="text-2xl font-semibold">3D Print Tools</h1>
-  </main>
+import type { JSX } from "react";
+import type { DataRouter } from "react-router";
+
+import type { AppStore } from "@/store/store";
+
+interface AppProps {
+  readonly router: DataRouter;
+  readonly store: AppStore;
+}
+
+// The root component. It connects the screens to the store and the router.
+export const App = ({ router, store }: AppProps): JSX.Element => (
+  <Provider store={store}>
+    <RouterProvider router={router} />
+  </Provider>
 );

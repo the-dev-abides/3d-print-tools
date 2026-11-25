@@ -7,3 +7,8 @@ catalog:
   # Thus this repo uses the latest 6.0 version.
   # Change to TypeScript 7 when typescript-eslint supports it.
   typescript: ^6.0.3
+  # The latest stable version of React Router is 8.5.3.
+  # Version 8.5.3 was released on 2026-11-24. pnpm refuses a version that is
+  # less than one day old, as a protection against a bad release.
+  # Thus this repo starts at 8.5.2. This range also accepts 8.5.3.
+  react-router: ^8.5.2

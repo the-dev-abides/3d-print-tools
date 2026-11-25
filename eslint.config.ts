@@ -157,6 +157,9 @@ export default defineConfig(
       // Off. Contradicts import-x/no-default-export.
       "import-x/no-named-export": "off",
 
+      // Off. Incompatible with shadcn/ui. Each component in `components/ui` imports from `lib` with the `@/` alias.
+      "import-x/no-relative-parent-imports": "off",
+
       /*
        * Options changed. The default is incompatible with Vite.
        * In Vite, an import without a name is the method to load a CSS file.
