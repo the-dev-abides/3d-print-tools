@@ -15,7 +15,8 @@ const noLines = 0;
 /*
  * The read-only table of the constraints of one project.
  * It has one line for each constraint, in the sequence in which the user
- * added the constraints.
+ * added the constraints. The Edit button of a line opens the constraint in
+ * the constraint dialog.
  */
 export const ConstraintsTable = ({
   projectId,
@@ -35,7 +36,11 @@ export const ConstraintsTable = ({
       <ConstraintsTableHeader />
       <TableBody>
         {lines.map((line) => (
-          <ConstraintsTableLine key={line.id} line={line} />
+          <ConstraintsTableLine
+            key={line.id}
+            line={line}
+            projectId={projectId}
+          />
         ))}
       </TableBody>
     </Table>

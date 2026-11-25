@@ -36,6 +36,7 @@ export const AddConstraintButton = ({
         canAddAnother
         initialDraft={newConstraintDraft}
         isOpen={isOpen}
+        onDelete={null}
         onOpenChange={setIsOpen}
         onSave={handleSave}
         projectId={projectId}

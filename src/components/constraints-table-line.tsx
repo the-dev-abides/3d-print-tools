@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { EditConstraintButton } from "@/components/edit-constraint-button";
 import { TableCell } from "@/components/ui/table-cell";
 import { TableRow } from "@/components/ui/table-row";
 
@@ -6,6 +7,7 @@ import type { ConstraintLine } from "@/store/selectors/constraint-lines";
 
 interface ConstraintsTableLineProps {
   readonly line: ConstraintLine;
+  readonly projectId: string;
 }
 
 const numberCell = "text-right tabular-nums";
@@ -14,6 +16,7 @@ const resultCell = "text-right font-medium tabular-nums";
 // One line of the constraints table. It shows one constraint.
 export const ConstraintsTableLine = ({
   line,
+  projectId,
 }: ConstraintsTableLineProps): JSX.Element => (
   <TableRow>
     <TableCell>{line.label}</TableCell>
@@ -23,5 +26,8 @@ export const ConstraintsTableLine = ({
     <TableCell className={numberCell}>{line.clearance}</TableCell>
     <TableCell className={resultCell}>{line.innerSize}</TableCell>
     <TableCell className={resultCell}>{line.outerSize}</TableCell>
+    <TableCell className="text-right">
+      <EditConstraintButton constraintId={line.id} projectId={projectId} />
+    </TableCell>
   </TableRow>
 );
