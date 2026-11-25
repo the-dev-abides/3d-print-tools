@@ -2,6 +2,7 @@ import type { JSX } from "react";
 import { ConstraintFields } from "@/components/constraint-fields";
 import { ConstraintFormButtons } from "@/components/constraint-form-buttons";
 import { DraftSizesPreview } from "@/components/draft-sizes-preview";
+import { OverrideFields } from "@/components/override-fields";
 import { DialogHeader } from "@/components/ui/dialog-header";
 import { DialogTitle } from "@/components/ui/dialog-title";
 import { useConstraintForm } from "@/components/use-constraint-form";
@@ -42,6 +43,12 @@ export const ConstraintForm = ({
         draft={form.draft}
         labelRef={form.labelRef}
         onDraftChange={form.handleDraftChange}
+        refusedFields={form.refusedFields}
+      />
+      <OverrideFields
+        draft={form.draft}
+        onDraftChange={form.handleDraftChange}
+        projectId={options.projectId}
         refusedFields={form.refusedFields}
       />
       <DraftSizesPreview sizes={form.sizes} />

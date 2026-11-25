@@ -60,13 +60,23 @@ A component reads the state only with a selector.
 A constraint draft is the input of the constraint dialog before a Save.
 It holds each length as the text that the user typed.
 The add operation takes a constraint draft and refuses one that is not permitted.
+An override field of a constraint draft with no text or with empty text gives a constraint with no override.
+The constraint then has no override property. It does not have a copy of the default.
+
+The operation `changeProjectSetting` changes one project setting to the text that the user typed.
+It refuses a value that is not permitted, and then the store does not change.
+The store also does not change if the setting already has the value.
 
 The selectors supply each length as formatted text:
 
 | Selector                | Result                                                                                         |
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | `selectConstraintLines` | One line of the constraints table for each constraint.                                         |
+| `selectProjectSettings` | The default wall thickness, the default clearance, and the decimal places of a project.        |
 | `selectDraftSizes`      | The inner size and the outer size of a constraint draft, or the fields that are not permitted. |
+
+A line of the constraints table has the effective wall thickness and the effective clearance.
+The flags `hasWallThicknessOverride` and `hasClearanceOverride` are true if the value is an override.
 
 Only the code in `calculation` calculates or rounds a length.
 A test makes a store with the in-memory storage object from `src/test-support`.

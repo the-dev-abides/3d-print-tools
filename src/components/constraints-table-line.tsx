@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { EffectiveValueCell } from "@/components/effective-value-cell";
 import { TableCell } from "@/components/ui/table-cell";
 import { TableRow } from "@/components/ui/table-row";
 
@@ -19,8 +20,14 @@ export const ConstraintsTableLine = ({
     <TableCell>{line.label}</TableCell>
     <TableCell className={numberCell}>{line.partSize}</TableCell>
     <TableCell className={numberCell}>{line.wallCount}</TableCell>
-    <TableCell className={numberCell}>{line.wallThickness}</TableCell>
-    <TableCell className={numberCell}>{line.clearance}</TableCell>
+    <EffectiveValueCell
+      isOverride={line.hasWallThicknessOverride}
+      value={line.wallThickness}
+    />
+    <EffectiveValueCell
+      isOverride={line.hasClearanceOverride}
+      value={line.clearance}
+    />
     <TableCell className={resultCell}>{line.innerSize}</TableCell>
     <TableCell className={resultCell}>{line.outerSize}</TableCell>
   </TableRow>

@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 import { constraintAdded } from "@/store/reducers/constraint-added";
 import { projectCreated } from "@/store/reducers/project-created";
+import { projectSettingChanged } from "@/store/reducers/project-setting-changed";
 
 import type { Project } from "@/store/project";
 
@@ -19,5 +20,6 @@ export const projectsSlice = createSlice({
   reducers: {
     constraintAdded,
     projectCreated,
+    projectSettingChanged,
   },
 });
