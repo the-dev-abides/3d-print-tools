@@ -14,6 +14,7 @@ export const ConstraintsTableHeader = (): JSX.Element => (
       <TableHead className="text-right">Clearance</TableHead>
       <TableHead className="text-right">Inner size</TableHead>
       <TableHead className="text-right">Outer size</TableHead>
+      <TableHead aria-label="Edit" />
     </TableRow>
   </TableHeader>
 );

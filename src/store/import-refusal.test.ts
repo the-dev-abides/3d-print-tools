@@ -9,7 +9,7 @@ import {
   withFieldValue,
   withoutField,
 } from "@/test-support/project-file";
-import { createStoreWithConstraints } from "@/test-support/store-with-constraints";
+import { createStoreWithExportProject } from "@/test-support/store-with-export-project";
 
 import type { ImportProjectResult } from "@/store/operations/import-project";
 
@@ -22,7 +22,7 @@ const importChangedFile = (
   change: (text: string) => string,
 ): ImportProjectResult => {
   const storage = createMemoryStorage();
-  const { projectId, store } = createStoreWithConstraints(storage);
+  const { projectId, store } = createStoreWithExportProject(storage);
   const projectsBefore = selectProjects(store.getState());
 
   const result = store.dispatch(

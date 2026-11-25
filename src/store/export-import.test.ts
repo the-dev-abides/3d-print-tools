@@ -7,7 +7,7 @@ import { selectProjects } from "@/store/selectors/projects";
 import { createAppStore } from "@/store/store";
 import { createMemoryStorage } from "@/test-support/memory-storage";
 import { exportProject, withFieldValue } from "@/test-support/project-file";
-import { createStoreWithConstraints } from "@/test-support/store-with-constraints";
+import { createStoreWithExportProject } from "@/test-support/store-with-export-project";
 import { createStoreWithProject } from "@/test-support/store-with-project";
 
 import type { AppStore } from "@/store/store";
@@ -33,7 +33,7 @@ const withoutIds = (
   lines.map((line) => ({ ...line, id: "" }));
 
 test("an imported project has the settings, the constraints, and the results of the exported project", () => {
-  const { projectId, store } = createStoreWithConstraints(
+  const { projectId, store } = createStoreWithExportProject(
     createMemoryStorage(),
   );
   const otherStore = createAppStore(createMemoryStorage());
@@ -61,7 +61,7 @@ test("an imported project has the settings, the constraints, and the results of 
 });
 
 test("an import adds a new project with a new identifier and keeps the exported project", () => {
-  const { projectId, store } = createStoreWithConstraints(
+  const { projectId, store } = createStoreWithExportProject(
     createMemoryStorage(),
   );
 
@@ -75,7 +75,7 @@ test("an import adds a new project with a new identifier and keeps the exported 
 });
 
 test("each import of the same project file adds one more project", () => {
-  const { projectId, store } = createStoreWithConstraints(
+  const { projectId, store } = createStoreWithExportProject(
     createMemoryStorage(),
   );
   const text = exportProject(store, projectId);
@@ -105,7 +105,7 @@ test("a project that does not exist has no project file", () => {
 
 test("an imported project is there after a reload", () => {
   const storage = createMemoryStorage();
-  const { projectId, store } = createStoreWithConstraints(storage);
+  const { projectId, store } = createStoreWithExportProject(storage);
 
   const importedId = importInto(store, exportProject(store, projectId));
 
@@ -120,7 +120,7 @@ test("an imported project is there after a reload", () => {
 });
 
 test("a project file with a changed permitted value gives a project with that value", () => {
-  const { projectId, store } = createStoreWithConstraints(
+  const { projectId, store } = createStoreWithExportProject(
     createMemoryStorage(),
   );
   const text = withFieldValue(
