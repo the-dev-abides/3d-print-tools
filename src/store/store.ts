@@ -6,6 +6,7 @@ import type {
   ThunkDispatch,
   UnknownAction,
 } from "@reduxjs/toolkit";
+import { startProjectHistory } from "@/store/project-history";
 import { rootReducer } from "@/store/root-reducer";
 import { selectProjects } from "@/store/selectors/projects";
 import { loadProjects, saveProjects } from "@/store/storage";
@@ -33,7 +34,7 @@ type AppThunk<Result = void> = ThunkAction<
  */
 export const createAppStore = (storage: ProjectStorage): AppStore => {
   const store = configureStore({
-    preloadedState: { projects: loadProjects(storage) },
+    preloadedState: { projects: startProjectHistory(loadProjects(storage)) },
     reducer: rootReducer,
   });
   let savedProjects = selectProjects(store.getState());
