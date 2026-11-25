@@ -23,7 +23,7 @@ export const createStoreWithConstraints = (
   const { projectId, store } = createStoreWithProject(storage);
 
   const constraintIds = labels.map((label) => {
-    const draft = { label, partSize: "50", wallCount: 2 };
+    const draft = { label, partSize: "50", wallCount: 2 } as const;
     const result = store.dispatch(addConstraint(projectId, draft));
 
     if (!result.added) {

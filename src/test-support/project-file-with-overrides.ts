@@ -25,7 +25,7 @@ const constraintDrafts = [
     partSize: "12.345",
     wallCount: 1,
   },
-];
+] as const;
 
 /*
  * Gives the text of the project file of a project with changed settings.

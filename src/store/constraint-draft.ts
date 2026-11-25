@@ -3,7 +3,7 @@ import { z } from "zod";
 import { constraintSchema, newConstraintWallCount } from "@/store/constraint";
 import { typedNumberSchema } from "@/store/typed-number";
 
-import type { Constraint } from "@/store/constraint";
+import type { Constraint, WallCount } from "@/store/constraint";
 
 /*
  * A constraint draft is the input of the constraint dialog before a Save.
@@ -14,7 +14,7 @@ interface ConstraintDraft {
   readonly clearanceOverride?: string;
   readonly label: string;
   readonly partSize: string;
-  readonly wallCount: number;
+  readonly wallCount: WallCount;
   readonly wallThicknessOverride?: string;
 }
 

@@ -8,7 +8,7 @@ import { createAppStore } from "@/store/store";
 import { createMemoryStorage } from "@/test-support/memory-storage";
 import { createStoreWithProject } from "@/test-support/store-with-project";
 
-const length = { label: "Length", partSize: "50", wallCount: 2 };
+const length = { label: "Length", partSize: "50", wallCount: 2 } as const;
 
 test("a constraint with a wall thickness override uses the override in its outer size", () => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());
@@ -54,7 +54,7 @@ test("a constraint with a wall count of 1 uses each override one time", () => {
     partSize: "50",
     wallCount: 1,
     wallThicknessOverride: "1.2",
-  };
+  } as const;
 
   store.dispatch(addConstraint(projectId, draft));
 

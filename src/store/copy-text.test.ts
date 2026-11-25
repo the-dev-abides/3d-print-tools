@@ -12,7 +12,7 @@ import { createStoreWithProject } from "@/test-support/store-with-project";
 
 test("the text for a copy of an inner size or an outer size of a constraint is the shown number without a unit", () => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());
-  const draft = { label: "Length", partSize: "50", wallCount: 2 };
+  const draft = { label: "Length", partSize: "50", wallCount: 2 } as const;
 
   store.dispatch(addConstraint(projectId, draft));
 

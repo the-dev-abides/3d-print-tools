@@ -21,7 +21,7 @@ test("a new project shows a default wall thickness of 2, a default clearance of 
 
 test("a constraint without an override follows a new project default immediately", () => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());
-  const draft = { label: "Length", partSize: "50", wallCount: 2 };
+  const draft = { label: "Length", partSize: "50", wallCount: 2 } as const;
 
   store.dispatch(addConstraint(projectId, draft));
   store.dispatch(changeProjectSetting(projectId, "defaultWallThickness", "3"));
@@ -51,7 +51,11 @@ test.each([
   "a part size of 1.23456 with $decimalPlaces decimal places gives an inner size of $innerSize and an outer size of $outerSize",
   ({ decimalPlaces, innerSize, outerSize }) => {
     const { projectId, store } = createStoreWithProject(createMemoryStorage());
-    const draft = { label: "Length", partSize: "1.23456", wallCount: 2 };
+    const draft = {
+      label: "Length",
+      partSize: "1.23456",
+      wallCount: 2,
+    } as const;
 
     store.dispatch(addConstraint(projectId, draft));
     store.dispatch(
@@ -89,7 +93,7 @@ test.each([
   "a part size of $partSize with $decimalPlaces decimal places gives sizes that are rounded up at the digit 5",
   ({ decimalPlaces, innerSize, outerSize, partSize }) => {
     const { projectId, store } = createStoreWithProject(createMemoryStorage());
-    const draft = { label: "Length", partSize, wallCount: 2 };
+    const draft = { label: "Length", partSize, wallCount: 2 } as const;
 
     store.dispatch(addConstraint(projectId, draft));
     store.dispatch(
@@ -112,7 +116,7 @@ test.each([
   "a part size of 1.1 with $decimalPlaces decimal places gives sizes with no zeros at the end",
   ({ decimalPlaces, innerSize, outerSize }) => {
     const { projectId, store } = createStoreWithProject(createMemoryStorage());
-    const draft = { label: "Width", partSize: "1.1", wallCount: 2 };
+    const draft = { label: "Width", partSize: "1.1", wallCount: 2 } as const;
 
     store.dispatch(addConstraint(projectId, draft));
     store.dispatch(
@@ -127,8 +131,16 @@ test.each([
 
 test("a change to the decimal places changes all results of the project and no typed value", () => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());
-  const length = { label: "Length", partSize: "50.1234", wallCount: 2 };
-  const bumpOut = { label: "Bump-out", partSize: "12.3456", wallCount: 1 };
+  const length = {
+    label: "Length",
+    partSize: "50.1234",
+    wallCount: 2,
+  } as const;
+  const bumpOut = {
+    label: "Bump-out",
+    partSize: "12.3456",
+    wallCount: 1,
+  } as const;
 
   store.dispatch(addConstraint(projectId, length));
   store.dispatch(addConstraint(projectId, bumpOut));
@@ -173,7 +185,7 @@ test.each([
   ["empty decimal places", "decimalPlaces", ""],
 ] as const)("%s is refused", (_name, setting, typedValue) => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());
-  const draft = { label: "Length", partSize: "50", wallCount: 2 };
+  const draft = { label: "Length", partSize: "50", wallCount: 2 } as const;
 
   store.dispatch(addConstraint(projectId, draft));
 

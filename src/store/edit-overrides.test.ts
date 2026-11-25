@@ -10,7 +10,7 @@ import { createStoreWithProject } from "@/test-support/store-with-project";
 
 import type { AppStore } from "@/store/store";
 
-const length = { label: "Length", partSize: "50", wallCount: 2 };
+const length = { label: "Length", partSize: "50", wallCount: 2 } as const;
 
 // Makes a store with one project and one constraint with the given overrides.
 const addLengthWith = (
