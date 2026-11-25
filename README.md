@@ -55,6 +55,8 @@ To disable a rule in a file, write the reason in the same comment:
 | `constraint.ts`            | The schema of a constraint and the permitted values.           |
 | `constraint-draft.ts`      | The input of the constraint dialog and the check of the input. |
 | `draft-from-constraint.ts` | The function that makes a constraint draft from a constraint.  |
+| `project-file.ts`          | The format of a project file and the check of its text.        |
+| `json-text.ts`             | The change of JSON text into a value.                          |
 
 A component changes the state only with an operation.
 A component reads the state only with a selector.
@@ -95,6 +97,16 @@ A line of the constraints table has the effective wall thickness and the effecti
 The flags `hasWallThicknessOverride` and `hasClearanceOverride` are true if the value is an override.
 
 Only the code in `calculation` calculates or rounds a length.
+
+A project file is the JSON text of one exported project.
+It has a schema version number, the project settings, and the constraints with their overrides.
+It has no identifiers.
+The selector `selectProjectFile` gives the file name and the text of the project file of a project.
+The operation `importProject` takes the text of a project file.
+It always adds a new project with new identifiers and with "(imported)" after the name.
+It refuses text that is not a valid project file, and its result gives the cause.
+The components do the file download and the file read.
+Only the code in `project-file.ts` knows the format of a project file.
 
 `selectors/copy-text.ts` gives the text that a copy button copies.
 The text is the shown number without a unit.

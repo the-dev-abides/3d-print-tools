@@ -5,6 +5,7 @@
  */
 import { z } from "zod";
 
+import { jsonTextSchema } from "@/store/json-text";
 import { projectSchema } from "@/store/project";
 
 import type { Project } from "@/store/project";
@@ -25,16 +26,6 @@ const savedDataSchema = z.object({
   schemaVersion: z.literal(schemaVersion),
 });
 
-const jsonSchema = z.string().transform((text, context): unknown => {
-  try {
-    return JSON.parse(text);
-  } catch {
-    context.addIssue({ code: "custom", message: "The text is not JSON." });
-
-    return z.NEVER;
-  }
-});
-
 /*
  * Reads the saved projects.
  * If the saved data is not valid, the result is no projects. Then the
@@ -47,7 +38,7 @@ const loadProjects = (storage: ProjectStorage): Project[] => {
     return [];
   }
 
-  const savedData = jsonSchema.pipe(savedDataSchema).safeParse(text);
+  const savedData = jsonTextSchema.pipe(savedDataSchema).safeParse(text);
 
   if (!savedData.success) {
     storage.setItem(notValidKey, text);
