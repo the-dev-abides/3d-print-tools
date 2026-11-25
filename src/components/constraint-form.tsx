@@ -14,6 +14,8 @@ interface ConstraintFormProps {
   // The draft that the form starts with.
   readonly initialDraft: ConstraintDraft;
   readonly onClose: () => void;
+  // Deletes the constraint. The dialog for a new constraint supplies null.
+  readonly onDelete: (() => void) | null;
   // Saves the draft in the store. The result is false for a refused draft.
   readonly onSave: (draft: ConstraintDraft) => boolean;
   readonly projectId: string;
@@ -28,6 +30,7 @@ interface ConstraintFormProps {
  */
 export const ConstraintForm = ({
   canAddAnother,
+  onDelete,
   title,
   ...options
 }: ConstraintFormProps): JSX.Element => {
@@ -47,6 +50,7 @@ export const ConstraintForm = ({
       <DraftSizesPreview sizes={form.sizes} />
       <ConstraintFormButtons
         canAddAnother={canAddAnother}
+        onDelete={onDelete}
         onSaveAndAddAnother={form.handleSaveAndAddAnother}
       />
     </form>
