@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { EditConstraintButton } from "@/components/edit-constraint-button";
 import { LineResultCell } from "@/components/line-result-cell";
 import { SelectLineButton } from "@/components/select-line-button";
 import { TableCell } from "@/components/ui/table-cell";
@@ -10,6 +11,7 @@ interface ConstraintsTableLineProps {
   readonly isSelected: boolean;
   readonly line: ConstraintLine;
   readonly onToggle: (lineId: string) => void;
+  readonly projectId: string;
 }
 
 const numberCell = "text-right tabular-nums";
@@ -29,6 +31,7 @@ export const ConstraintsTableLine = ({
   isSelected,
   line,
   onToggle,
+  projectId,
 }: ConstraintsTableLineProps): JSX.Element => (
   <TableRow className={lineStyle} data-selected={isSelected}>
     <TableCell>
@@ -45,5 +48,8 @@ export const ConstraintsTableLine = ({
     <TableCell className={numberCell}>{line.clearance}</TableCell>
     <LineResultCell line={line} size="innerSize" />
     <LineResultCell line={line} size="outerSize" />
+    <TableCell className="text-right">
+      <EditConstraintButton constraintId={line.id} projectId={projectId} />
+    </TableCell>
   </TableRow>
 );

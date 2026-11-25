@@ -16,7 +16,8 @@ const noLines = 0;
 /*
  * The read-only table of the constraints of one project.
  * It has one line for each constraint, in the sequence in which the user
- * added the constraints. The user can select one line.
+ * added the constraints. The user can select one line. The Edit button of
+ * a line opens the constraint in the constraint dialog.
  */
 export const ConstraintsTable = ({
   projectId,
@@ -42,6 +43,7 @@ export const ConstraintsTable = ({
             key={line.id}
             line={line}
             onToggle={toggleLine}
+            projectId={projectId}
           />
         ))}
       </TableBody>
