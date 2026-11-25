@@ -1,6 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 import { constraintAdded } from "@/store/reducers/constraint-added";
+import { constraintDeleted } from "@/store/reducers/constraint-deleted";
+import { constraintEdited } from "@/store/reducers/constraint-edited";
 import { projectCreated } from "@/store/reducers/project-created";
 import { projectSettingChanged } from "@/store/reducers/project-setting-changed";
 
@@ -19,6 +21,8 @@ export const projectsSlice = createSlice({
   name: "projects",
   reducers: {
     constraintAdded,
+    constraintDeleted,
+    constraintEdited,
     projectCreated,
     projectSettingChanged,
   },

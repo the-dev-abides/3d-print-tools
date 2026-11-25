@@ -42,17 +42,18 @@ To disable a rule in a file, write the reason in the same comment:
 
 `src/store` contains the state of the app. The store is the one test seam.
 
-| Path                  | Contents                                                       |
-| --------------------- | -------------------------------------------------------------- |
-| `store.ts`            | The function that makes the store.                             |
-| `operations`          | One file for each operation that changes the state.            |
-| `selectors`           | The functions that read the state.                             |
-| `reducers`            | One file for each reducer of the projects.                     |
-| `calculation`         | The formulas for the sizes and the format of a length.         |
-| `storage.ts`          | All the code that reads and writes the browser storage.        |
-| `project.ts`          | The schema of a project and the permitted values.              |
-| `constraint.ts`       | The schema of a constraint and the permitted values.           |
-| `constraint-draft.ts` | The input of the constraint dialog and the check of the input. |
+| Path                       | Contents                                                       |
+| -------------------------- | -------------------------------------------------------------- |
+| `store.ts`                 | The function that makes the store.                             |
+| `operations`               | One file for each operation that changes the state.            |
+| `selectors`                | The functions that read the state.                             |
+| `reducers`                 | One file for each reducer of the projects.                     |
+| `calculation`              | The formulas for the sizes and the format of a length.         |
+| `storage.ts`               | All the code that reads and writes the browser storage.        |
+| `project.ts`               | The schema of a project and the permitted values.              |
+| `constraint.ts`            | The schema of a constraint and the permitted values.           |
+| `constraint-draft.ts`      | The input of the constraint dialog and the check of the input. |
+| `draft-from-constraint.ts` | The function that makes a constraint draft from a constraint.  |
 
 A component changes the state only with an operation.
 A component reads the state only with a selector.
@@ -60,12 +61,25 @@ A component reads the state only with a selector.
 A constraint draft is the input of the constraint dialog before a Save.
 It holds each length as the text that the user typed.
 The add operation takes a constraint draft and refuses one that is not permitted.
+The edit operation takes the same draft and applies the same check.
 An override field of a constraint draft with no text or with empty text gives a constraint with no override.
 The constraint then has no override property. It does not have a copy of the default.
 
 The operation `changeProjectSetting` changes one project setting to the text that the user typed.
 It refuses a value that is not permitted, and then the store does not change.
 The store also does not change if the setting already has the value.
+
+The operations for a constraint:
+
+| Operation          | Result                                                        |
+| ------------------ | ------------------------------------------------------------- |
+| `addConstraint`    | Adds a constraint after the other constraints of the project. |
+| `editConstraint`   | Replaces the data of a constraint. The position stays.        |
+| `deleteConstraint` | Removes a constraint.                                         |
+
+The edit dialog starts with the draft from `selectConstraintDraft`.
+`draftFromConstraint` is the one function that makes this draft.
+Add each new field of the draft there.
 
 The selectors supply each length as formatted text:
 
@@ -74,12 +88,14 @@ The selectors supply each length as formatted text:
 | `selectConstraintLines` | One line of the constraints table for each constraint.                                         |
 | `selectProjectSettings` | The default wall thickness, the default clearance, and the decimal places of a project.        |
 | `selectDraftSizes`      | The inner size and the outer size of a constraint draft, or the fields that are not permitted. |
+| `selectConstraintDraft` | The constraint draft with the current values of one constraint.                                |
 
 A line of the constraints table has the effective wall thickness and the effective clearance.
 The flags `hasWallThicknessOverride` and `hasClearanceOverride` are true if the value is an override.
 
 Only the code in `calculation` calculates or rounds a length.
 A test makes a store with the in-memory storage object from `src/test-support`.
+`createStoreWithConstraints` in `src/test-support` makes a store with one project and its constraints.
 
 ## Package versions
 
