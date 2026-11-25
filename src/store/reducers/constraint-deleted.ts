@@ -1,4 +1,6 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
+import { findProject } from "@/store/project";
+
 import type { Project } from "@/store/project";
 
 interface ConstraintDeletedPayload {
@@ -12,7 +14,7 @@ export const constraintDeleted = (
   action: PayloadAction<ConstraintDeletedPayload>,
 ): void => {
   const { constraintId, projectId } = action.payload;
-  const project = projects.find((item) => item.id === projectId);
+  const project = findProject(projects, projectId);
 
   if (project) {
     project.constraints = project.constraints.filter(

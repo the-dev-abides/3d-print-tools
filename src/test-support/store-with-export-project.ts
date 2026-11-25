@@ -19,8 +19,12 @@ export const createStoreWithExportProject = (
   storage: ProjectStorage,
 ): StoreWithExportProject => {
   const { projectId, store } = createStoreWithProject(storage);
-  const length = { label: "Length", partSize: "50", wallCount: 2 };
-  const bumpOut = { label: "Bump-out", partSize: "12.5", wallCount: 1 };
+  const length = { label: "Length", partSize: "50", wallCount: 2 } as const;
+  const bumpOut = {
+    label: "Bump-out",
+    partSize: "12.5",
+    wallCount: 1,
+  } as const;
 
   store.dispatch(addConstraint(projectId, length));
   store.dispatch(addConstraint(projectId, bumpOut));

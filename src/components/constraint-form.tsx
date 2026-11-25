@@ -38,7 +38,7 @@ export const ConstraintForm = ({
   const form = useConstraintForm(options);
 
   return (
-    <form action={form.save} className="grid gap-4">
+    <form className="grid gap-4" onSubmit={form.handleSubmit}>
       <DialogHeader>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>

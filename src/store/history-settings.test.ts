@@ -10,7 +10,7 @@ import { selectProjects } from "@/store/selectors/projects";
 import { createMemoryStorage } from "@/test-support/memory-storage";
 import { createStoreWithProject } from "@/test-support/store-with-project";
 
-const length = { label: "Length", partSize: "50", wallCount: 2 };
+const length = { label: "Length", partSize: "50", wallCount: 2 } as const;
 
 test("an undo reverses one change to a project setting", () => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());

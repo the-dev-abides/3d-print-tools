@@ -1,8 +1,7 @@
-import { z } from "zod";
-
 import { projectSchema } from "@/store/project";
 import { projectsSlice } from "@/store/projects-slice";
 import { selectProject } from "@/store/selectors/projects";
+import { typedNumberSchema } from "@/store/typed-number";
 
 import type { ProjectSettingName } from "@/store/reducers/project-setting-changed";
 import type { AppThunk } from "@/store/store";
@@ -12,26 +11,13 @@ interface ChangeProjectSettingResult {
   readonly permitted: boolean;
 }
 
-const minTextLength = 1;
-
-/*
- * Changes typed text into a number.
- * Empty text is refused. Text that is not a number becomes "not a number".
- * The schema of the setting refuses "not a number".
- */
-const typedSettingSchema = z
-  .string()
-  .trim()
-  .min(minTextLength)
-  .transform(Number);
-
 // The permitted values of each project setting.
 const settingSchemas = {
-  decimalPlaces: typedSettingSchema.pipe(projectSchema.shape.decimalPlaces),
-  defaultClearance: typedSettingSchema.pipe(
+  decimalPlaces: typedNumberSchema.pipe(projectSchema.shape.decimalPlaces),
+  defaultClearance: typedNumberSchema.pipe(
     projectSchema.shape.defaultClearance,
   ),
-  defaultWallThickness: typedSettingSchema.pipe(
+  defaultWallThickness: typedNumberSchema.pipe(
     projectSchema.shape.defaultWallThickness,
   ),
 } as const;

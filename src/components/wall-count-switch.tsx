@@ -7,7 +7,8 @@ import type { WallCount } from "@/store/constraint";
 
 interface WallCountSwitchProps {
   readonly onWallCountChange: (wallCount: WallCount) => void;
-  readonly wallCount: number;
+  // The wall count of the constraint draft.
+  readonly wallCount: WallCount;
 }
 
 const oneWall = 1;

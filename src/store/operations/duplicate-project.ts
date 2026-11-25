@@ -1,3 +1,4 @@
+import { copyProject } from "@/store/project-copy";
 import { projectsSlice } from "@/store/projects-slice";
 import { selectProject } from "@/store/selectors/projects";
 
@@ -25,22 +26,11 @@ export const duplicateProject =
       return { duplicated: false };
     }
 
-    const projectId = crypto.randomUUID();
+    const duplicate = copyProject(original, `${original.name} (copy)`);
 
     dispatch(
-      projectsSlice.actions.projectDuplicated({
-        duplicate: {
-          ...original,
-          constraints: original.constraints.map((constraint) => ({
-            ...constraint,
-            id: crypto.randomUUID(),
-          })),
-          id: projectId,
-          name: `${original.name} (copy)`,
-        },
-        originalId,
-      }),
+      projectsSlice.actions.projectDuplicated({ duplicate, originalId }),
     );
 
-    return { duplicated: true, projectId };
+    return { duplicated: true, projectId: duplicate.id };
   };

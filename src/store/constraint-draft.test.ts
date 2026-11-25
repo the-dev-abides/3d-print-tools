@@ -7,7 +7,7 @@ import { createStoreWithProject } from "@/test-support/store-with-project";
 test.each([
   { innerSize: "50.6", outerSize: "54.6", wallCount: 2 },
   { innerSize: "50.3", outerSize: "52.3", wallCount: 1 },
-])(
+] as const)(
   "a constraint draft with a part size of 50 and a wall count of $wallCount shows an inner size of $innerSize and an outer size of $outerSize",
   ({ innerSize, outerSize, wallCount }) => {
     const { projectId, store } = createStoreWithProject(createMemoryStorage());
@@ -23,7 +23,7 @@ test.each([
 
 test("a constraint draft shows sizes that are rounded to the decimal places of the project", () => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());
-  const draft = { label: "Length", partSize: "1.005", wallCount: 2 };
+  const draft = { label: "Length", partSize: "1.005", wallCount: 2 } as const;
 
   expect(selectDraftSizes(store.getState(), projectId, draft)).toEqual({
     innerSize: "1.61",
@@ -45,16 +45,11 @@ test.each([
     ["partSize"],
   ],
   [
-    "a wall count of 3",
-    { label: "Length", partSize: "50", wallCount: 3 },
-    ["wallCount"],
-  ],
-  [
     "no label and no part size",
     { label: " ", partSize: "", wallCount: 2 },
     ["label", "partSize"],
   ],
-])(
+] as const)(
   "a constraint draft with %s shows no sizes and names the fields that are not permitted",
   (_name, draft, refusedFields) => {
     const { projectId, store } = createStoreWithProject(createMemoryStorage());
@@ -68,7 +63,7 @@ test.each([
 
 test("a constraint draft for a project that does not exist shows no sizes", () => {
   const { store } = createStoreWithProject(createMemoryStorage());
-  const draft = { label: "Length", partSize: "50", wallCount: 2 };
+  const draft = { label: "Length", partSize: "50", wallCount: 2 } as const;
 
   expect(selectDraftSizes(store.getState(), "no-project", draft)).toEqual({
     permitted: false,
