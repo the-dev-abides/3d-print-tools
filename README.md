@@ -57,6 +57,7 @@ To disable a rule in a file, write the reason in the same comment:
 | `draft-from-constraint.ts` | The function that makes a constraint draft from a constraint.  |
 | `project-file.ts`          | The format of a project file and the check of its text.        |
 | `json-text.ts`             | The change of JSON text into a value.                          |
+| `typed-number.ts`          | The change of typed text into a number.                        |
 
 A component changes the state only with an operation.
 A component reads the state only with a selector.
@@ -67,6 +68,11 @@ The add operation takes a constraint draft and refuses one that is not permitted
 The edit operation takes the same draft and applies the same check.
 An override field of a constraint draft with no text or with empty text gives a constraint with no override.
 The constraint then has no override property. It does not have a copy of the default.
+
+`typed-number.ts` has the one schema for a number that the user types.
+It accepts only a plain decimal number, for example "50", "0.3", or ".5".
+It refuses a sign, an exponent such as "1e0", and a different notation such as "0x2".
+The project settings and the constraint draft use this schema.
 
 The operation `changeProjectSetting` changes one project setting to the text that the user typed.
 It refuses a value that is not permitted, and then the store does not change.

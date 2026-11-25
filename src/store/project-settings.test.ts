@@ -160,13 +160,16 @@ test.each([
   ["a default wall thickness below 0", "defaultWallThickness", "-0.1"],
   ["a default wall thickness of text", "defaultWallThickness", "thick"],
   ["an empty default wall thickness", "defaultWallThickness", " "],
+  ["a default wall thickness in hexadecimal", "defaultWallThickness", "0x2"],
   ["a default clearance below 0", "defaultClearance", "-1"],
   ["a default clearance of text", "defaultClearance", "0.3 mm"],
   ["an empty default clearance", "defaultClearance", ""],
+  ["a default clearance with an exponent", "defaultClearance", "1e0"],
   ["decimal places below 0", "decimalPlaces", "-1"],
   ["decimal places above 4", "decimalPlaces", "5"],
   ["decimal places that are not a whole number", "decimalPlaces", "1.5"],
   ["decimal places of text", "decimalPlaces", "two"],
+  ["decimal places with an exponent", "decimalPlaces", "1e0"],
   ["empty decimal places", "decimalPlaces", ""],
 ] as const)("%s is refused", (_name, setting, typedValue) => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());

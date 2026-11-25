@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { constraintSchema, newConstraintWallCount } from "@/store/constraint";
+import { typedNumberSchema } from "@/store/typed-number";
 
 import type { Constraint } from "@/store/constraint";
 
@@ -39,13 +40,6 @@ const newConstraintDraft: ConstraintDraft = {
   wallCount: newConstraintWallCount,
   wallThicknessOverride: "",
 };
-
-/*
- * Changes typed text into a number.
- * Text that is not a number becomes "not a number".
- * The schema of the field refuses "not a number".
- */
-const typedNumberSchema = z.string().transform(Number);
 
 const draftSchema = z.object({
   clearanceOverride: typedNumberSchema

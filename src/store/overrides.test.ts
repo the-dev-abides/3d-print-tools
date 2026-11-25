@@ -230,7 +230,12 @@ test("an override that is not set is still not set after a reload and a default 
 test.each([
   ["a wall thickness override below 0", { wallThicknessOverride: "-1" }],
   ["a wall thickness override of text", { wallThicknessOverride: "thin" }],
+  [
+    "a wall thickness override in hexadecimal",
+    { wallThicknessOverride: "0x2" },
+  ],
   ["a clearance override below 0", { clearanceOverride: "-0.1" }],
+  ["a clearance override with an exponent", { clearanceOverride: "1e0" }],
   ["a clearance override of text", { clearanceOverride: "0.2 mm" }],
 ])("a constraint with %s is refused", (_name, overrides) => {
   const { projectId, store } = createStoreWithProject(createMemoryStorage());

@@ -62,6 +62,14 @@ test.each([
   ["a part size below 0", { label: "Length", partSize: "-5", wallCount: 2 }],
   ["an empty part size", { label: "Length", partSize: "", wallCount: 2 }],
   ["a part size of text", { label: "Length", partSize: "long", wallCount: 2 }],
+  [
+    "a part size in hexadecimal",
+    { label: "Length", partSize: "0x32", wallCount: 2 },
+  ],
+  [
+    "a part size with an exponent",
+    { label: "Length", partSize: "5e1", wallCount: 2 },
+  ],
   ["a wall count of 0", { label: "Length", partSize: "50", wallCount: 0 }],
   ["a wall count of 3", { label: "Length", partSize: "50", wallCount: 3 }],
 ])("a constraint with %s is refused", (_name, draft) => {
