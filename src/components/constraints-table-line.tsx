@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { EffectiveValueCell } from "@/components/effective-value-cell";
 import { EditConstraintButton } from "@/components/edit-constraint-button";
 import { LineResultCell } from "@/components/line-result-cell";
 import { SelectLineButton } from "@/components/select-line-button";
@@ -44,8 +45,14 @@ export const ConstraintsTableLine = ({
     </TableCell>
     <TableCell className={numberCell}>{line.partSize}</TableCell>
     <TableCell className={numberCell}>{line.wallCount}</TableCell>
-    <TableCell className={numberCell}>{line.wallThickness}</TableCell>
-    <TableCell className={numberCell}>{line.clearance}</TableCell>
+    <EffectiveValueCell
+      isOverride={line.hasWallThicknessOverride}
+      value={line.wallThickness}
+    />
+    <EffectiveValueCell
+      isOverride={line.hasClearanceOverride}
+      value={line.clearance}
+    />
     <LineResultCell line={line} size="innerSize" />
     <LineResultCell line={line} size="outerSize" />
     <TableCell className="text-right">
