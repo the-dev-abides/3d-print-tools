@@ -1,6 +1,6 @@
 # Spec: the app shell and the enclosure calculator
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

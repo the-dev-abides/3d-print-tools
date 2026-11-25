@@ -6,18 +6,18 @@ Use `redux-undo` for the history. One history applies to all projects. Each oper
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The header has an Undo button and a Redo button. Each button is disabled when its history is empty.
-- [ ] Ctrl+Z does an undo. Ctrl+Shift+Z does a redo.
-- [ ] While the cursor is in a text field, Ctrl+Z does the usual text undo of the browser and not the app undo.
-- [ ] One undo step is one completed change: a dialog Save, one applied project setting, a project create, or a constraint delete.
-- [ ] "Save and add another" is one undo step for each saved constraint.
-- [ ] An undo restores a deleted constraint at its previous position.
-- [ ] A new change after an undo clears the redo history.
-- [ ] The app saves the data after each undo and each redo. A reload shows the data from after the undo.
-- [ ] The history is not saved. After a reload, the two buttons are disabled.
-- [ ] The line selection and the dialog state are not in the history.
-- [ ] If an undo removes the open project, the app goes to the project list or the first-start screen.
-- [ ] Sociable tests through the store cover undo and redo of each operation, the cleared redo history, and the empty history after a reload.
-- [ ] The lint check, the test run, and the build pass.
+- [x] The header has an Undo button and a Redo button. Each button is disabled when its history is empty.
+- [x] Ctrl+Z does an undo. Ctrl+Shift+Z does a redo.
+- [x] While the cursor is in a text field, Ctrl+Z does the usual text undo of the browser and not the app undo.
+- [x] One undo step is one completed change: a dialog Save, one applied project setting, a project create, or a constraint delete.
+- [x] "Save and add another" is one undo step for each saved constraint.
+- [x] An undo restores a deleted constraint at its previous position.
+- [x] A new change after an undo clears the redo history.
+- [x] The app saves the data after each undo and each redo. A reload shows the data from after the undo.
+- [x] The history is not saved. After a reload, the two buttons are disabled.
+- [x] The line selection and the dialog state are not in the history.
+- [x] If an undo removes the open project, the app goes to the project list or the first-start screen.
+- [x] Sociable tests through the store cover undo and redo of each operation, the cleared redo history, and the empty history after a reload.
+- [x] The lint check, the test run, and the build pass.
