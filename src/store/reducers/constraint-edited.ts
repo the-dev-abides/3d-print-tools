@@ -1,4 +1,6 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
+import { findProject } from "@/store/project";
+
 import type { Constraint } from "@/store/constraint";
 import type { Project } from "@/store/project";
 
@@ -7,8 +9,6 @@ interface ConstraintEditedPayload {
   readonly constraint: Constraint;
   readonly projectId: string;
 }
-
-const notFound = -1;
 
 /*
  * Replaces a constraint with its new data.
@@ -19,13 +19,10 @@ export const constraintEdited = (
   action: PayloadAction<ConstraintEditedPayload>,
 ): void => {
   const { constraint, projectId } = action.payload;
-  const constraints = projects.find(
-    (project) => project.id === projectId,
-  )?.constraints;
-  const index =
-    constraints?.findIndex((item) => item.id === constraint.id) ?? notFound;
+  const constraints = findProject(projects, projectId)?.constraints;
+  const previous = constraints?.find((item) => item.id === constraint.id);
 
-  if (constraints && index !== notFound) {
-    constraints[index] = constraint;
+  if (constraints && previous) {
+    constraints[constraints.indexOf(previous)] = constraint;
   }
 };

@@ -1,4 +1,6 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
+import { findProject } from "@/store/project";
+
 import type { Project } from "@/store/project";
 
 // The name of one project setting.
@@ -17,7 +19,7 @@ const projectSettingChanged = (
   action: PayloadAction<ProjectSettingChangedPayload>,
 ): void => {
   const { projectId, setting, value } = action.payload;
-  const changedProject = projects.find((project) => project.id === projectId);
+  const changedProject = findProject(projects, projectId);
 
   if (changedProject) {
     changedProject[setting] = value;

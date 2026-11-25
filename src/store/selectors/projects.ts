@@ -1,3 +1,5 @@
+import { findProject } from "@/store/project";
+
 import type { Project } from "@/store/project";
 import type { RootState } from "@/store/root-reducer";
 
@@ -9,7 +11,6 @@ const selectProjects = (state: RootState): readonly Project[] =>
 const selectProject = (
   state: RootState,
   projectId: string,
-): Project | undefined =>
-  state.projects.present.find((project) => project.id === projectId);
+): Project | undefined => findProject(state.projects.present, projectId);
 
 export { selectProject, selectProjects };

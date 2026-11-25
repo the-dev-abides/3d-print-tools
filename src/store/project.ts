@@ -28,6 +28,17 @@ const newProjectSettings = {
   defaultWallThickness: 2,
 } as const;
 
-export type Project = z.infer<typeof projectSchema>;
+type Project = z.infer<typeof projectSchema>;
 
-export { newProjectSettings, projectNameSchema, projectSchema };
+/*
+ * Gives the project with the given identifier, if there is one.
+ * The reducers and the selectors find a project with this function.
+ */
+const findProject = (
+  projects: readonly Project[],
+  projectId: string,
+): Project | undefined => projects.find((project) => project.id === projectId);
+
+export type { Project };
+
+export { findProject, newProjectSettings, projectNameSchema, projectSchema };
