@@ -12,3 +12,19 @@ catalog:
   # less than one day old, as a protection against a bad release.
   # Thus this repo starts at 8.5.2. This range also accepts 8.5.3.
   react-router: ^8.5.2
+permissions:
+  "@reduxjs/toolkit":
+    skills:
+      [
+        modern-redux,
+        redux-dataflow,
+        debug-redux-toolkit-apps,
+        migrate-to-modern-redux,
+        adopt-rtk-query,
+        build-slices-and-selectors,
+        design-state-ownership,
+        handle-side-effects,
+      ]
+skills:
+  dirs:
+    - .claude/skills
