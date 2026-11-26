@@ -7,7 +7,7 @@ The first tool is a calculator for enclosures.
 
 ### Issue tracker
 
-Issues are Markdown files in `.scratch/<feature-slug>/` in this repo. See `docs/agents/issue-tracker.md`.
+Issues and specs are GitHub issues in `the-dev-abides/3d-print-tools`. Use the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

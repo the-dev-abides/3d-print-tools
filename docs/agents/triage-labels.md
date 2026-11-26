@@ -11,6 +11,6 @@ The skills use five triage roles. This table gives the label string that this re
 | `wontfix`                 | `wontfix`          | No one will do the work.                                              |
 
 When a skill names a role, use the label string from this table.
-Write the label in the `Status:` line of the issue file.
+Apply the label to the GitHub issue with `gh issue edit <number> --add-label "<label>"`.
 
 To change a label, edit the "Label in this repo" column.
